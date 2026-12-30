@@ -1,6 +1,6 @@
 {
   "name": "tabby-web-profiles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Web pages in Tabby tabs: saved profiles with folders, right-click copy/paste, address bar, zoom",
   "keywords": [
     "tabby-plugin",
