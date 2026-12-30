@@ -32,7 +32,7 @@ X11, и под Wayland/XWayland).
 
 ```sh
 mkdir -p ~/.config/tabby/plugins
-npm install --prefix ~/.config/tabby/plugins git+https://github.com/Mixnadel/tabby-web-profiles.git
+npm install --prefix ~/.config/tabby/plugins --legacy-peer-deps git+https://github.com/Mixnadel/tabby-web-profiles.git
 ```
 
 затем перезапустите Tabby.
@@ -42,8 +42,8 @@ npm install --prefix ~/.config/tabby/plugins git+https://github.com/Mixnadel/tab
 ```sh
 git clone https://github.com/Mixnadel/tabby-web-profiles.git
 cd tabby-web-profiles
-npm install && npx tsc -p tsconfig.json && npm pack
-npm install --prefix ~/.config/tabby/plugins ./tabby-web-profiles-<version>.tgz
+npm install --legacy-peer-deps && npx tsc -p tsconfig.json && npm pack
+npm install --prefix ~/.config/tabby/plugins --legacy-peer-deps ./tabby-web-profiles-<version>.tgz
 ```
 
 Папка плагинов Tabby: `~/.config/tabby/plugins` (Linux), `~/Library/Application Support/tabby/plugins`
@@ -97,7 +97,7 @@ window.__twpActionLog = []                      // журнал действий
 ## Сборка из исходников
 
 ```sh
-npm install
+npm install --legacy-peer-deps
 npx tsc -p tsconfig.json   # dist/
 node test/run-tests.mjs    # тесты чистой логики: URL, клавиатура, меню
 npm pack                   # tabby-web-profiles-<version>.tgz
