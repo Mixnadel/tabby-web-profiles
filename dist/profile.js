@@ -21,7 +21,10 @@ let WebProfileSettingsComponent = class WebProfileSettingsComponent {
         this.element = element;
     }
     ngOnInit() {
-        const o = this.profile.options = { ...options_1.WEB_PROFILE_DEFAULT_OPTIONS, ...this.profile.options };
+        // The profile here is a ConfigProxy: structural sections like `options` are getter-only
+        // (assigning one throws and the whole form never renders), while their fields have
+        // proper setters — so read the section and write the url field, never replace it.
+        const o = this.profile.options;
         const root = this.element.nativeElement;
         root.innerHTML = `
             <div class="mb-3">
@@ -34,9 +37,10 @@ let WebProfileSettingsComponent = class WebProfileSettingsComponent {
         this.urlInput = root.querySelector('input[name=url]');
         this.urlInput.value = o.url ?? '';
         this.urlInput.addEventListener('input', () => {
-            o.url = this.urlInput.value.trim();
+            const url = this.urlInput.value.trim();
+            o.url = url;
             root.querySelector('[data-for=url]').textContent =
-                o.url && !(0, webActions_1.normalizeUrl)(o.url) ? 'This doesn\'t look like an address.' : '';
+                url && !(0, webActions_1.normalizeUrl)(url) ? 'This doesn\'t look like an address.' : '';
         });
     }
     save() {
